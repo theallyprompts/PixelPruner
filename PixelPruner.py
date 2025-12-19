@@ -8,9 +8,13 @@ import subprocess
 import zipfile
 from datetime import datetime
 import webbrowser
-import winsound
 import threading
 from packaging.version import parse
+
+try:
+    import winsound
+except ImportError:
+    winsound = None
 
 # For Pillow >= 10
 try:
@@ -665,7 +669,7 @@ class PixelPruner:
         self.update_cropped_images_counter()
 
         # Play crop sound if enabled
-        if self.crop_sound_var.get():
+        if self.crop_sound_var.get() and winsound:
             winsound.PlaySound(resource_path("click.wav"), winsound.SND_FILENAME | winsound.SND_ASYNC)
 
         # Create thumbnail and update crops canvas
@@ -1056,6 +1060,7 @@ class PixelPruner:
         welcome.title("Welcome to PixelPruner")
         welcome.geometry("520x380")
         welcome.resizable(False, False)
+        welcome.transient(self.master)  # Keep on top of main window
         welcome.protocol("WM_DELETE_WINDOW", lambda: None)
         welcome.overrideredirect(True)
         welcome.grab_set()

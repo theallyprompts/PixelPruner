@@ -1060,6 +1060,7 @@ class PixelPruner:
         welcome.title("Welcome to PixelPruner")
         welcome.geometry("520x380")
         welcome.resizable(False, False)
+        welcome.transient(self.master)  # Keep on top of main window
         welcome.protocol("WM_DELETE_WINDOW", lambda: None)
         welcome.overrideredirect(True)
         welcome.grab_set()
